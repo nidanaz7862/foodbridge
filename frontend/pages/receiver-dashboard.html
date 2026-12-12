@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Food Rescue Receiver Dashboard — browse available food donations, submit requests, and track deliveries.">
+  <title>Receiver Dashboard — Food Rescue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+  <div class="dashboard-layout">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Receiver navigation">
+      <div class="sidebar-header">
+        <a href="../index.html" class="brand" aria-label="Food Rescue Homepage">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="32" height="32" rx="10" fill="#2D6A4F" />
+              <path d="M22.5 9.5C16.5 9.5 11.5 13.5 10.5 19.5C15.5 19.5 21 16.5 22.5 9.5Z" fill="#D8F3DC" />
+              <path d="M10.5 19.5C10.5 19.5 13 22.5 17 22.5C20.5 22.5 22.5 19.5 22.5 16" stroke="#FAF7F0"
+                stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span>Food Rescue</span>
+        </a>
+
+        <button type="button" id="sidebar-close-btn" class="sidebar-close"
+          aria-label="Close navigation menu">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#overview" class="sidebar-link active" data-nav-link>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="#browse-food" class="sidebar-link" data-nav-link>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <span>Browse Available Food</span>
+          <span id="nav-available-food-count" class="nav-count-badge">0</span>
+        </a>
+
+        <a href="#my-requests" class="sidebar-link" data-nav-link>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+          <span>My Requests</span>
+          <span id="nav-requests-count" class="nav-count-badge">0</span>
+        </a>
+
+        <a href="#request-history" class="sidebar-link" data-nav-link>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <polyline points="12 7 12 12 15 14" />
+          </svg>
+          <span>Request History</span>
+        </a>
+
+        <a href="#notifications" class="sidebar-link" data-nav-link>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span>Notifications</span>
+          <span id="nav-unread-count" class="nav-count-badge">0</span>
+        </a>
+
+        <a href="#profile" class="sidebar-link" data-nav-link>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 20a8 8 0 0 1 16 0" />
+          </svg>
+          <span>My Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar-sm" aria-hidden="true">HC</div>
+          <div>
+            <p class="sidebar-user-name">Hope Community Shelter</p>
+            <p class="sidebar-user-role">Verified Receiver</p>
+          </div>
+        </div>
+
+        <a href="login.html" class="sidebar-logout">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Area -->
+    <div class="dashboard-main">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="menu-toggle-btn" class="menu-toggle-btn" aria-label="Open navigation menu"
+            aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <span class="topbar-title">Receiver Dashboard</span>
+        </div>
+
+        <div class="topbar-right">
+          <span class="demo-pill" title="Sample listings, requests, and notifications run locally in your browser">
+            Sample Preview Mode
+          </span>
+          <a href="../index.html" class="topbar-home-link">
+            <span aria-hidden="true">&larr;</span>
+            Homepage
+          </a>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <!-- Welcome Overview Banner -->
+        <section id="overview" class="dashboard-section welcome-banner" aria-labelledby="welcome-heading">
+          <div>
+            <span class="welcome-eyebrow">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Verified Community Receiver</span>
+            </span>
+            <h1 id="welcome-heading" class="welcome-title">Welcome Back, Receiver!</h1>
+            <p class="welcome-message">
+              Discover fresh surplus donations from local partners, submit food requests for your community, and stay
+              updated on pickup and delivery progress.
+            </p>
+          </div>
+
+          <div class="welcome-actions">
+            <a href="#browse-food" class="btn btn-cream">Browse Available Food</a>
+            <a href="#request-food" class="btn btn-outline-light">Submit Food Request</a>
+          </div>
+        </section>
+
+        <!-- Statistics Cards -->
+        <section class="stats-grid" aria-label="Receiver impact statistics">
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Total Food Requests</p>
+              <p id="stat-total-requests" class="stat-value">0</p>
+              <p class="stat-sub">Submitted in session &amp; recent</p>
+            </div>
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Approved Requests</p>
+              <p id="stat-approved-requests" class="stat-value">0</p>
+              <p class="stat-sub">Ready for pickup or delivery</p>
+            </div>
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Pending Requests</p>
+              <p id="stat-pending-requests" class="stat-value">0</p>
+              <p class="stat-sub">Awaiting donor review</p>
+            </div>
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Meals Received</p>
+              <p id="stat-meals-received" class="stat-value">0</p>
+              <p class="stat-sub">Portions shared with neighbors</p>
+            </div>
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.5 4 8 4c2 0 3.4 1 4 2.3C12.6 5 14 4 16 4c3.5 0 6.5 3.5 5 7.5-2 5-9 9.5-9 9.5Z" />
+              </svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- Browse Available Food Section -->
+        <section id="browse-food" class="dashboard-section" aria-labelledby="browse-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="browse-heading" class="section-heading">Browse Available Food</h2>
+              <p class="section-desc">Search by food name or filter by category to request fresh surplus donations.</p>
+            </div>
+          </div>
+
+          <div class="browse-controls">
+            <div class="search-input-wrap">
+              <span class="search-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" />
+                </svg>
+              </span>
+              <input type="search" id="food-search" class="search-input" placeholder="Search available food by name..."
+                aria-label="Search available food by name">
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filter available food by category">
+              <button type="button" class="filter-chip active" data-food-category="All">All</button>
+              <button type="button" class="filter-chip" data-food-category="Fresh Produce">Fresh Produce</button>
+              <button type="button" class="filter-chip" data-food-category="Prepared Meals">Prepared Meals</button>
+              <button type="button" class="filter-chip" data-food-category="Bakery">Bakery</button>
+              <button type="button" class="filter-chip" data-food-category="Groceries">Groceries</button>
+            </div>
+          </div>
+
+          <div id="available-food-grid" class="food-browse-grid"></div>
+        </section>
+
+        <!-- Request Food Form Section -->
+        <section id="request-food" class="dashboard-section" aria-labelledby="request-form-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="request-form-heading" class="section-heading">Request Food</h2>
+              <p class="section-desc">Click <strong>Request Food</strong> on any listing above to pre-fill, or submit a
+                request below.</p>
+            </div>
+          </div>
+
+          <div class="request-form-card">
+            <form id="food-request-form" class="dash-form" novalidate>
+              <div class="dash-form-grid">
+                <div class="dash-field">
+                  <label for="req-food-name" class="dash-label">Food Name</label>
+                  <input type="text" id="req-food-name" name="foodName" list="food-suggestions" class="dash-input"
+                    placeholder="e.g., Organic Produce &amp; Harvest Box" required>
+                  <datalist id="food-suggestions"></datalist>
+                  <span id="req-food-name-error" class="dash-field-error" role="alert"></span>
+                </div>
+
+                <div class="dash-field">
+                  <label for="req-quantity" class="dash-label">Requested Quantity</label>
+                  <input type="text" id="req-quantity" name="requestedQuantity" class="dash-input"
+                    placeholder="e.g., 15 kg or 20 meal boxes" required>
+                  <span id="req-quantity-error" class="dash-field-error" role="alert"></span>
+                </div>
+
+                <div class="dash-field">
+                  <label for="req-beneficiaries" class="dash-label">Number of Beneficiaries</label>
+                  <input type="number" id="req-beneficiaries" name="beneficiaries" class="dash-input" min="1"
+                    placeholder="e.g., 35" required>
+                  <span id="req-beneficiaries-error" class="dash-field-error" role="alert"></span>
+                </div>
+
+                <div class="dash-field">
+                  <label for="req-contact" class="dash-label">Contact Number</label>
+                  <input type="tel" id="req-contact" name="contactNumber" class="dash-input"
+                    placeholder="+1 555 812 4090" value="+1 (555) 812-4090" required>
+                  <span id="req-contact-error" class="dash-field-error" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="dash-field">
+                <label for="req-fulfillment" class="dash-label">Delivery or Pickup Preference</label>
+                <select id="req-fulfillment" name="fulfillment" class="dash-select" required>
+                  <option value="Self Pickup">Self Pickup (Receiver collects from donor)</option>
+                  <option value="Volunteer Delivery">Volunteer Delivery (Request courier transport)</option>
+                </select>
+              </div>
+
+              <div class="dash-field">
+                <label for="req-notes" class="dash-label">Additional Notes</label>
+                <textarea id="req-notes" name="notes" class="dash-textarea"
+                  placeholder="Share preferred arrival time, dietary notes, or container instructions..."></textarea>
+              </div>
+
+              <div class="dash-form-footer">
+                <p class="profile-note">
+                  Sample submission only — new requests appear immediately in <strong>My Requests</strong> for this
+                  session.
+                </p>
+                <button type="submit" class="btn btn-primary">Submit Request</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- My Requests Section -->
+        <section id="my-requests" class="dashboard-section" aria-labelledby="my-requests-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="my-requests-heading" class="section-heading">My Requests</h2>
+              <p class="section-desc">Track your submitted requests and click <strong>View Details</strong> to preview
+                status updates.</p>
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filter my requests by status">
+              <button type="button" class="filter-chip active" data-request-status="All">All</button>
+              <button type="button" class="filter-chip" data-request-status="Pending">Pending</button>
+              <button type="button" class="filter-chip" data-request-status="Approved">Approved</button>
+              <button type="button" class="filter-chip" data-request-status="Rejected">Rejected</button>
+              <button type="button" class="filter-chip" data-request-status="Completed">Completed</button>
+            </div>
+          </div>
+
+          <div id="my-requests-grid" class="tasks-grid"></div>
+        </section>
+
+        <!-- Request History Section -->
+        <section id="request-history" class="dashboard-section" aria-labelledby="history-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="history-heading" class="section-heading">Request History</h2>
+              <p class="section-desc">Completed food rescues previously received by your organization.</p>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Food Name</th>
+                    <th scope="col">Donor</th>
+                    <th scope="col">Quantity</th>
+                    <th scope="col">Request Date</th>
+                    <th scope="col">Completed Date</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="request-history-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Notifications Section -->
+        <section id="notifications" class="dashboard-section" aria-labelledby="notifications-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="notifications-heading" class="section-heading">Notifications</h2>
+              <p class="section-desc">Updates on approvals, pickup readiness, rejections, and completed deliveries.</p>
+            </div>
+            <button type="button" id="mark-all-read-btn" class="btn btn-outline">Mark All as Read</button>
+          </div>
+
+          <div id="notifications-list" class="notifications-list"></div>
+        </section>
+
+        <!-- Receiver Profile Section -->
+        <section id="profile" class="dashboard-section" aria-labelledby="profile-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="profile-heading" class="section-heading">My Profile</h2>
+              <p class="section-desc">Organization details used by donors and volunteers during coordination.</p>
+            </div>
+          </div>
+
+          <div class="profile-card">
+            <div class="profile-identity">
+              <div class="profile-avatar" aria-hidden="true">HC</div>
+              <p class="profile-name">Hope Community Shelter</p>
+              <span class="profile-role-badge">Receiver</span>
+            </div>
+
+            <div>
+              <div class="profile-details-grid">
+                <div class="profile-field">
+                  <span class="profile-field-label">Coordinator Name</span>
+                  <span class="profile-field-value">Jordan Patel</span>
+                </div>
+                <div class="profile-field">
+                  <span class="profile-field-label">Email Address</span>
+                  <span class="profile-field-value">intake@hopecareshelter.org</span>
+                </div>
+                <div class="profile-field">
+                  <span class="profile-field-label">Phone Number</span>
+                  <span class="profile-field-value">+1 (555) 812-4090</span>
+                </div>
+                <div class="profile-field">
+                  <span class="profile-field-label">Delivery Address</span>
+                  <span class="profile-field-value">88 Elm Avenue, Downtown</span>
+                </div>
+                <div class="profile-field">
+                  <span class="profile-field-label">People Served Daily</span>
+                  <span class="profile-field-value">110+ Community Members</span>
+                </div>
+                <div class="profile-field">
+                  <span class="profile-field-label">Member Since</span>
+                  <span class="profile-field-value">February 2026</span>
+                </div>
+              </div>
+
+              <div class="profile-footer-bar">
+                <p class="profile-note">
+                  Note: All listings, submitted requests, and status demonstrations use local sample data with no
+                  backend connection yet.
+                </p>
+                <a href="#browse-food" class="btn btn-outline">Browse Food Donations</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Details & Status Demonstration Modal -->
+  <div id="details-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">Details</h3>
+        <button type="button" id="modal-close-btn" class="modal-close" aria-label="Close dialog">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Toast Notification -->
+  <div id="toast-banner" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="../js/receiver.js"></script>
+</body>
+
+</html>

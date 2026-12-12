@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Food Rescue Donor Dashboard — manage food donations, review receiver requests, and track meals donated.">
+  <title>Donor Dashboard — Food Rescue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Donor navigation">
+      <div class="sidebar-header">
+        <a href="../index.html" class="brand" aria-label="Food Rescue Homepage">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="32" height="32" rx="10" fill="#2D6A4F"/>
+              <path d="M22.5 9.5C16.5 9.5 11.5 13.5 10.5 19.5C15.5 19.5 21 16.5 22.5 9.5Z" fill="#D8F3DC"/>
+              <path d="M10.5 19.5C10.5 19.5 13 22.5 17 22.5C20.5 22.5 22.5 19.5 22.5 16" stroke="#FAF7F0" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>Food Rescue</span>
+        </a>
+
+        <button type="button" id="sidebar-close-btn" class="sidebar-close" aria-label="Close navigation menu">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#overview" class="sidebar-link active" data-nav-link>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="donate-food.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 8v8"/>
+            <path d="M8 12h8"/>
+          </svg>
+          <span>Donate Food</span>
+        </a>
+
+        <a href="#my-donations" class="sidebar-link" data-nav-link>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+            <path d="m3.3 7 8.7 5 8.7-5"/>
+            <path d="M12 22V12"/>
+          </svg>
+          <span>My Donations</span>
+          <span id="nav-donations-count" class="nav-count-badge">0</span>
+        </a>
+
+        <a href="#food-requests" class="sidebar-link" data-nav-link>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>Food Requests</span>
+          <span id="nav-requests-count" class="nav-count-badge">0</span>
+        </a>
+
+        <a href="#donation-history" class="sidebar-link" data-nav-link>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          <span>Donation History</span>
+        </a>
+
+        <a href="#profile" class="sidebar-link" data-nav-link>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20a8 8 0 0 1 16 0"/>
+          </svg>
+          <span>My Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar-sm" aria-hidden="true">GV</div>
+          <div>
+            <p class="sidebar-user-name">Green Valley Market</p>
+            <p class="sidebar-user-role">Verified Donor</p>
+          </div>
+        </div>
+
+        <a href="login.html" class="sidebar-logout">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Area -->
+    <div class="dashboard-main">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="menu-toggle-btn" class="menu-toggle-btn" aria-label="Open navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <span class="topbar-title">Donor Dashboard</span>
+        </div>
+
+        <div class="topbar-right">
+          <span class="demo-pill" title="Sample donations and requests run locally in your browser">
+            Sample Preview Mode
+          </span>
+          <a href="../index.html" class="topbar-home-link">
+            <span aria-hidden="true">&larr;</span>
+            Homepage
+          </a>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <!-- Dashboard Overview / Welcome Section -->
+        <section id="overview" class="dashboard-section welcome-banner" aria-labelledby="welcome-heading">
+          <div>
+            <span class="welcome-eyebrow">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Active Donor Partner</span>
+            </span>
+            <h1 id="welcome-heading" class="welcome-title">Welcome Back, Donor!</h1>
+            <p class="welcome-message">
+              Thank you for sharing surplus food with local communities. Manage your active listings, respond to receiver requests, and track every meal saved from waste.
+            </p>
+          </div>
+
+          <div class="welcome-actions">
+            <a href="donate-food.html" class="btn btn-cream">+ Donate Food</a>
+            <a href="#food-requests" class="btn btn-outline-light">Review Food Requests</a>
+          </div>
+        </section>
+
+        <!-- Statistics Cards -->
+        <section class="stats-grid" aria-label="Donor impact statistics">
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Total Donations</p>
+              <p id="stat-total" class="stat-value">0</p>
+              <p class="stat-sub">All listings shared</p>
+            </div>
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                <path d="m3.3 7 8.7 5 8.7-5"/>
+                <path d="M12 22V12"/>
+              </svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Active Donations</p>
+              <p id="stat-active" class="stat-value">0</p>
+              <p class="stat-sub">Available or reserved now</p>
+            </div>
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Meals Donated</p>
+              <p id="stat-meals" class="stat-value">0</p>
+              <p class="stat-sub">Estimated portions shared</p>
+            </div>
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.5 4 8 4c2 0 3.4 1 4 2.3C12.6 5 14 4 16 4c3.5 0 6.5 3.5 5 7.5-2 5-9 9.5-9 9.5Z"/>
+              </svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <p class="stat-label">Completed Donations</p>
+              <p id="stat-completed" class="stat-value">0</p>
+              <p class="stat-sub">Successfully picked up</p>
+            </div>
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- My Donations Section -->
+        <section id="my-donations" class="dashboard-section" aria-labelledby="donations-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="donations-heading" class="section-heading">My Donations</h2>
+              <p class="section-desc">Your current food listings with preparation details, expiry times, and pickup status.</p>
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filter donations by status">
+              <button type="button" class="filter-chip active" data-donation-filter="All">All</button>
+              <button type="button" class="filter-chip" data-donation-filter="Available">Available</button>
+              <button type="button" class="filter-chip" data-donation-filter="Reserved">Reserved</button>
+              <button type="button" class="filter-chip" data-donation-filter="Picked Up">Picked Up</button>
+            </div>
+          </div>
+
+          <div id="my-donations-grid" class="tasks-grid"></div>
+        </section>
+
+        <!-- Food Requests Section -->
+        <section id="food-requests" class="dashboard-section" aria-labelledby="requests-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="requests-heading" class="section-heading">Food Requests</h2>
+              <p class="section-desc">Review incoming requests from shelters and community receivers.</p>
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filter requests by status">
+              <button type="button" class="filter-chip active" data-request-filter="Pending">Pending</button>
+              <button type="button" class="filter-chip" data-request-filter="Accepted">Accepted</button>
+              <button type="button" class="filter-chip" data-request-filter="Rejected">Rejected</button>
+              <button type="button" class="filter-chip" data-request-filter="All">All</button>
+            </div>
+          </div>
+
+          <div id="food-requests-grid" class="tasks-grid"></div>
+        </section>
+
+        <!-- Donation History Section -->
+        <section id="donation-history" class="dashboard-section" aria-labelledby="history-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="history-heading" class="section-heading">Donation History</h2>
+              <p class="section-desc">Previously completed donations delivered to community partners.</p>
+            </div>
+            <a href="donate-food.html" class="btn btn-primary">Donate More Food</a>
+          </div>
+
+          <div class="table-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Food Name</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Quantity</th>
+                    <th scope="col">Receiver</th>
+                    <th scope="col">Completed Date</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="donation-history-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Donor Profile Section -->
+        <section id="profile" class="dashboard-section" aria-labelledby="profile-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="profile-heading" class="section-heading">My Profile</h2>
+              <p class="section-desc">Your organization details and default pickup information.</p>
+            </div>
+          </div>
+
+          <div class="profile-card">
+            <div class="profile-identity">
+              <div class="profile-avatar" aria-hidden="true">GV</div>
+              <p class="profile-name">Green Valley Market</p>
+              <span class="profile-role-badge">Donor</span>
+            </div>
+
+            <div>
+              <div class="profile-details-grid">
+                <div class="profile-field">
+                  <span class="profile-field-label">Contact Person</span>
+                  <span class="profile-field-value">Maya Lin</span>
+                </div>
+                <div class="profile-field">
+                  <span class="profile-field-label">Email Address</span>
+                  <span class="profile-field-value">donations@greenvalleymarket.org</span>
+                </div>
+                <div class="profile-field">
+                  <span class="profile-field-label">Phone Number</span>
+                  <span class="profile-field-value">+1 (555) 482-1930</span>
+                </div>
+                <div class="profile-field">
+                  <span class="profile-field-label">Default Pickup Location</span>
+                  <span class="profile-field-value">142 Market Street, Downtown</span>
+                </div>
+                <div class="profile-field">
+                  <span class="profile-field-label">Primary Food Types</span>
+                  <span class="profile-field-value">Produce, Bakery &amp; Groceries</span>
+                </div>
+                <div class="profile-field">
+                  <span class="profile-field-label">Partner Since</span>
+                  <span class="profile-field-value">January 2026</span>
+                </div>
+              </div>
+
+              <div class="profile-footer-bar">
+                <p class="profile-note">
+                  Note: All listings, requests, and status changes shown here use local sample data and are not saved to a database yet.
+                </p>
+                <a href="donate-food.html" class="btn btn-outline">Post New Donation</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Donation Details Modal -->
+  <div id="details-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-food-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-food-title" class="modal-title">Donation Details</h3>
+        <button type="button" id="modal-close-btn" class="modal-close" aria-label="Close details dialog">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Toast Notification -->
+  <div id="toast-banner" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="../js/donor.js"></script>
+</body>
+</html>
